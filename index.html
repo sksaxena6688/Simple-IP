@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stylish IP Checker</title>
+
+<style>
+body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(135deg,#667eea,#764ba2,#43cea2,#6b8cff);
+    background-size: 400% 400%;
+    animation: gradientBG 14s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    padding: 36px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 700px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.lookup-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#ipInput {
+    flex: 1;
+    padding: 13px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+.lookup-btn {
+    padding: 13px 24px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg,#667eea,#43cea2);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.lookup-btn:hover { opacity: 0.9; }
+
+#loading, #errorMessage, #resultData { display: none; }
+
+#loading { text-align: center; color: #1877f2; }
+
+#errorMessage {
+    background: #fdecea;
+    color: #d93025;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.data-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.data-label {
+    font-weight: 600;
+    color: #555;
+    min-width: 120px;
+}
+
+.data-value {
+    flex: 1;
+    margin-right: 10px;
+    word-break: break-word;
+}
+
+.copy-btn {
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: none;
+    background: #f0f2f5;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.copy-btn:hover { background: #e4e6eb; }
+
+#copyAllBtn {
+    margin-top: 22px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#42b883,#2ecc71);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>IP Checker</h1>
+
+<form id="lookupForm" class="lookup-form">
+    <input type="text" id="ipInput" placeholder="Enter IP (leave empty for your IP)">
+    <button class="lookup-btn">Lookup</button>
+</form>
+
+<p id="loading">Fetching IP data...</p>
+<p id="errorMessage"></p>
+
+<div id="resultData">
+
+    <div class="data-item">
+        <span class="data-label">First Name:</span>
+        <span id="fname-value" class="data-value"></span>
+        <button class="copy-btn" data-copy="fname-value">Copy</button>
+    </div>
+
+    <div class="data-item">
+        <span class="data-label">Last Name:</span>
+        <span id="lname-value" class="data-value"></span>
+        <button class="copy-btn" data-copy="lname-value">Copy</button>
+    </div>
+
+    <div class="data-item">
+        <span class="data-label">Email:</span>
+        <span id="email-value" class="data-value"></span>
+        <button class="copy-btn" data-copy="email-value">Copy</button>
+    </div>
+
+    <div class="data-item">
+        <span class="data-label">Street:</span>
+        <span id="street-value" class="data-value"></span>
+        <button class="copy-btn" data-copy="street-value">Copy</button>
+    </div>
+
+    <div class="data-item">
+        <span class="data-label">City:</span>
+        <span id="city-value" class="data-value"></span>
+        <button class="copy-btn" data-copy="city-value">Copy</button>
+    </div>
+
+    <div class="data-item">
+        <span class="data-label">State:</span>
+        <span id="state-value" class="data-value"></span>
+        <button class="copy-btn" data-copy="state-value">Copy</button>
+    </div>
+
+    <div class="data-item">
+        <span class="data-label">Postal:</span>
+        <span id="postal-value" class="data-value"></span>
+        <button class="copy-btn" data-copy="postal-value">Copy</button>
+    </div>
+
+    <div class="data-item">
+        <span class="data-label">Country:</span>
+        <span id="country-value" class="data-value"></span>
+        <button class="copy-btn" data-copy="country-value">Copy</button>
+    </div>
+
+    <div class="data-item">
+        <span class="data-label">ISP:</span>
+        <span id="isp-value" class="data-value"></span>
+        <button class="copy-btn" data-copy="isp-value">Copy</button>
+    </div>
+
+    <div class="data-item">
+        <span class="data-label">Phone:</span>
+        <span id="phone-value" class="data-value"></span>
+        <button class="copy-btn" data-copy="phone-value">Copy</button>
+    </div>
+
+    <button id="copyAllBtn">Copy All</button>
+</div>
+</div>
+
+<script>
+const firstNames = ["John","Michael","David","James","Robert","Daniel","Chris","Alex"];
+const lastNames = ["Smith","Johnson","Williams","Brown","Jones","Garcia","Miller","Davis"];
+const streets = ["Main St","Oak Street","Pine Avenue","Maple Road","Cedar Lane","Park Avenue"];
+
+const rand = arr => arr[Math.floor(Math.random() * arr.length)];
+
+const fakeStreet = () => Math.floor(Math.random()*900+100) + " " + rand(streets);
+const fakePhone = () =>
+ `(${Math.floor(Math.random()*900+100)}) ${Math.floor(Math.random()*900+100)}-${Math.floor(Math.random()*9000+1000)}`;
+
+const fakeEmail = (f,l) =>
+ `${f.toLowerCase()}.${l.toLowerCase()}${Math.floor(Math.random()*90+10)}@gmail.com`;
+
+const form = document.getElementById("lookupForm");
+const loading = document.getElementById("loading");
+const errorMsg = document.getElementById("errorMessage");
+const result = document.getElementById("resultData");
+const ipInput = document.getElementById("ipInput");
+
+form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const ip = ipInput.value.trim();
+
+    loading.style.display = "block";
+    errorMsg.style.display = "none";
+    result.style.display = "none";
+
+    try {
+        const url = ip ? `https://ipinfo.io/${ip}/json` : `https://ipinfo.io/json`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.error) throw new Error(data.error.message);
+
+        const f = rand(firstNames);
+        const l = rand(lastNames);
+
+        document.getElementById("fname-value").textContent = f;
+        document.getElementById("lname-value").textContent = l;
+        document.getElementById("email-value").textContent = fakeEmail(f,l);
+
+        document.getElementById("street-value").textContent = fakeStreet();
+        document.getElementById("city-value").textContent = data.city || "N/A";
+        document.getElementById("state-value").textContent = data.region || "N/A";
+        document.getElementById("postal-value").textContent = data.postal || "N/A";
+        document.getElementById("country-value").textContent = data.country || "N/A";
+        document.getElementById("isp-value").textContent = data.org || "N/A";
+        document.getElementById("phone-value").textContent = fakePhone();
+
+        loading.style.display = "none";
+        result.style.display = "block";
+    } catch (err) {
+        loading.style.display = "none";
+        errorMsg.textContent = err.message;
+        errorMsg.style.display = "block";
+    }
+});
+
+document.addEventListener("click", e => {
+    if (e.target.classList.contains("copy-btn")) {
+        const id = e.target.dataset.copy;
+        const el = document.getElementById(id);
+        navigator.clipboard.writeText(el.textContent);
+        e.target.textContent = "Copied!";
+        setTimeout(()=>e.target.textContent="Copy",1200);
+    }
+});
+
+document.getElementById("copyAllBtn").onclick = () => {
+    const get = id => document.getElementById(id).textContent;
+
+    const text = `
+First Name: ${get("fname-value")}
+Last Name: ${get("lname-value")}
+Email: ${get("email-value")}
+Street: ${get("street-value")}
+City: ${get("city-value")}
+State: ${get("state-value")}
+Postal: ${get("postal-value")}
+Country: ${get("country-value")}
+ISP: ${get("isp-value")}
+Phone: ${get("phone-value")}
+`;
+
+    navigator.clipboard.writeText(text.trim());
+    alert("All data copied!");
+};
+</script>
+
+</body>
+</html>
