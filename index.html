@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stylish IP Checker</title>
+<title>Advanced IP Checker</title>
 
 <style>
 body {
@@ -13,7 +13,6 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-
     background: linear-gradient(135deg,#667eea,#764ba2,#43cea2,#6b8cff);
     background-size: 400% 400%;
     animation: gradientBG 14s ease infinite;
@@ -26,19 +25,18 @@ body {
 }
 
 .container {
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255,255,255,0.92);
     backdrop-filter: blur(12px);
     padding: 36px;
     border-radius: 18px;
     width: 100%;
-    max-width: 700px;
+    max-width: 720px;
     box-shadow: 0 12px 35px rgba(0,0,0,0.18);
 }
 
 h1 {
     text-align: center;
     margin-bottom: 25px;
-    color: #333;
 }
 
 .lookup-form {
@@ -69,8 +67,6 @@ h1 {
 
 #loading, #errorMessage, #resultData { display: none; }
 
-#loading { text-align: center; color: #1877f2; }
-
 #errorMessage {
     background: #fdecea;
     color: #d93025;
@@ -82,13 +78,12 @@ h1 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 0;
+    padding: 10px 0;
     border-bottom: 1px solid #eee;
 }
 
 .data-label {
     font-weight: 600;
-    color: #555;
     min-width: 120px;
 }
 
@@ -99,7 +94,7 @@ h1 {
 }
 
 .copy-btn {
-    padding: 6px 14px;
+    padding: 6px 12px;
     border-radius: 8px;
     border: none;
     background: #f0f2f5;
@@ -110,14 +105,13 @@ h1 {
 .copy-btn:hover { background: #e4e6eb; }
 
 #copyAllBtn {
-    margin-top: 22px;
+    margin-top: 20px;
     width: 100%;
     padding: 14px;
     border: none;
     border-radius: 12px;
     background: linear-gradient(135deg,#42b883,#2ecc71);
     color: white;
-    font-size: 16px;
     font-weight: bold;
     cursor: pointer;
 }
@@ -127,7 +121,7 @@ h1 {
 <body>
 
 <div class="container">
-<h1>IP Checker</h1>
+<h1>Advanced IP Checker</h1>
 
 <form id="lookupForm" class="lookup-form">
     <input type="text" id="ipInput" placeholder="Enter IP (leave empty for your IP)">
@@ -137,166 +131,140 @@ h1 {
 <p id="loading">Fetching IP data...</p>
 <p id="errorMessage"></p>
 
-<div id="resultData">
+<div id="resultData"></div>
 
-    <div class="data-item">
-        <span class="data-label">First Name:</span>
-        <span id="fname-value" class="data-value"></span>
-        <button class="copy-btn" data-copy="fname-value">Copy</button>
-    </div>
+<button id="copyAllBtn" style="display:none;">Copy All</button>
 
-    <div class="data-item">
-        <span class="data-label">Last Name:</span>
-        <span id="lname-value" class="data-value"></span>
-        <button class="copy-btn" data-copy="lname-value">Copy</button>
-    </div>
-
-    <div class="data-item">
-        <span class="data-label">Email:</span>
-        <span id="email-value" class="data-value"></span>
-        <button class="copy-btn" data-copy="email-value">Copy</button>
-    </div>
-
-    <div class="data-item">
-        <span class="data-label">Street:</span>
-        <span id="street-value" class="data-value"></span>
-        <button class="copy-btn" data-copy="street-value">Copy</button>
-    </div>
-
-    <div class="data-item">
-        <span class="data-label">City:</span>
-        <span id="city-value" class="data-value"></span>
-        <button class="copy-btn" data-copy="city-value">Copy</button>
-    </div>
-
-    <div class="data-item">
-        <span class="data-label">State:</span>
-        <span id="state-value" class="data-value"></span>
-        <button class="copy-btn" data-copy="state-value">Copy</button>
-    </div>
-
-    <div class="data-item">
-        <span class="data-label">Postal:</span>
-        <span id="postal-value" class="data-value"></span>
-        <button class="copy-btn" data-copy="postal-value">Copy</button>
-    </div>
-
-    <div class="data-item">
-        <span class="data-label">Country:</span>
-        <span id="country-value" class="data-value"></span>
-        <button class="copy-btn" data-copy="country-value">Copy</button>
-    </div>
-
-    <div class="data-item">
-        <span class="data-label">ISP:</span>
-        <span id="isp-value" class="data-value"></span>
-        <button class="copy-btn" data-copy="isp-value">Copy</button>
-    </div>
-
-    <div class="data-item">
-        <span class="data-label">Phone:</span>
-        <span id="phone-value" class="data-value"></span>
-        <button class="copy-btn" data-copy="phone-value">Copy</button>
-    </div>
-
-    <button id="copyAllBtn">Copy All</button>
-</div>
 </div>
 
 <script>
-const firstNames = [
-  "Olivia","Emma","Ava","Sophia","Isabella",
-  "Mia","Amelia","Harper","Evelyn","Abigail",
-  "Ella","Scarlett","Grace","Chloe","Lily",
-  "Hannah","Aria","Zoe","Nora","Layla"
-];
-const lastNames = ["Smith","Johnson","Williams","Brown","Jones","Garcia","Miller","Davis"];
+
+/* ================= UNIQUE NAME SYSTEM ================= */
+
+const maleFirst = ["Liam","Noah","James","Lucas","Henry","Ethan","Daniel","Jack","Matthew","David"];
+const femaleFirst = ["Olivia","Emma","Ava","Sophia","Isabella","Mia","Amelia","Harper","Evelyn","Abigail"];
+const lastNamesMaster = ["Smith","Johnson","Williams","Brown","Jones","Garcia","Miller","Davis","Wilson","Anderson"];
+
+let firstPool = shuffle([...maleFirst, ...femaleFirst]);
+let lastPool = shuffle([...lastNamesMaster]);
+
+function shuffle(arr){
+    for(let i = arr.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function getUniqueFirst(){
+    if(firstPool.length === 0) firstPool = shuffle([...maleFirst, ...femaleFirst]);
+    return firstPool.pop();
+}
+
+function getUniqueLast(){
+    if(lastPool.length === 0) lastPool = shuffle([...lastNamesMaster]);
+    return lastPool.pop();
+}
+
+/* ================= OTHER GENERATORS ================= */
+
 const streets = ["Main St","Oak Street","Pine Avenue","Maple Road","Cedar Lane","Park Avenue"];
 
-const rand = arr => arr[Math.floor(Math.random() * arr.length)];
+const fakeStreet = () => Math.floor(Math.random()*900+100) + " " + streets[Math.floor(Math.random()*streets.length)];
 
-const fakeStreet = () => Math.floor(Math.random()*900+100) + " " + rand(streets);
 const fakePhone = () =>
  `(${Math.floor(Math.random()*900+100)}) ${Math.floor(Math.random()*900+100)}-${Math.floor(Math.random()*9000+1000)}`;
 
 const fakeEmail = (f,l) =>
- `${f.toLowerCase()}.${l.toLowerCase()}${Math.floor(Math.random()*90+10)}@gmail.com`;
+ `${f.toLowerCase()}.${l.toLowerCase()}${Math.floor(Math.random()*100)}@gmail.com`;
+
+/* ================= DOM ================= */
 
 const form = document.getElementById("lookupForm");
+const resultBox = document.getElementById("resultData");
 const loading = document.getElementById("loading");
 const errorMsg = document.getElementById("errorMessage");
-const result = document.getElementById("resultData");
-const ipInput = document.getElementById("ipInput");
+const copyAllBtn = document.getElementById("copyAllBtn");
 
 form.addEventListener("submit", async e => {
     e.preventDefault();
-    const ip = ipInput.value.trim();
+    const ip = document.getElementById("ipInput").value.trim();
 
     loading.style.display = "block";
     errorMsg.style.display = "none";
-    result.style.display = "none";
+    resultBox.style.display = "none";
+    copyAllBtn.style.display = "none";
 
-    try {
+    try{
         const url = ip ? `https://ipinfo.io/${ip}/json` : `https://ipinfo.io/json`;
         const res = await fetch(url);
         const data = await res.json();
-        if (data.error) throw new Error(data.error.message);
+        if(data.error) throw new Error(data.error.message);
 
-        const f = rand(firstNames);
-        const l = rand(lastNames);
+        const first = getUniqueFirst();
+        const last = getUniqueLast();
 
-        document.getElementById("fname-value").textContent = f;
-        document.getElementById("lname-value").textContent = l;
-        document.getElementById("email-value").textContent = fakeEmail(f,l);
+        const profile = {
+            "First Name": first,
+            "Last Name": last,
+            "Email": fakeEmail(first,last),
+            "Street": fakeStreet(),
+            "City": data.city || "N/A",
+            "State": data.region || "N/A",
+            "Postal": data.postal || "N/A",
+            "Country": data.country || "N/A",
+            "ISP": data.org || "N/A",
+            "Phone": fakePhone()
+        };
 
-        document.getElementById("street-value").textContent = fakeStreet();
-        document.getElementById("city-value").textContent = data.city || "N/A";
-        document.getElementById("state-value").textContent = data.region || "N/A";
-        document.getElementById("postal-value").textContent = data.postal || "N/A";
-        document.getElementById("country-value").textContent = data.country || "N/A";
-        document.getElementById("isp-value").textContent = data.org || "N/A";
-        document.getElementById("phone-value").textContent = fakePhone();
+        renderData(profile);
 
         loading.style.display = "none";
-        result.style.display = "block";
-    } catch (err) {
+        resultBox.style.display = "block";
+        copyAllBtn.style.display = "block";
+
+    }catch(err){
         loading.style.display = "none";
         errorMsg.textContent = err.message;
         errorMsg.style.display = "block";
     }
 });
 
-document.addEventListener("click", e => {
-    if (e.target.classList.contains("copy-btn")) {
-        const id = e.target.dataset.copy;
-        const el = document.getElementById(id);
-        navigator.clipboard.writeText(el.textContent);
+function renderData(data){
+    resultBox.innerHTML = "";
+    for(const key in data){
+        const div = document.createElement("div");
+        div.className = "data-item";
+        div.innerHTML = `
+            <span class="data-label">${key}:</span>
+            <span class="data-value">${data[key]}</span>
+            <button class="copy-btn">Copy</button>
+        `;
+        resultBox.appendChild(div);
+    }
+}
+
+document.addEventListener("click", e=>{
+    if(e.target.classList.contains("copy-btn")){
+        const text = e.target.parentElement.querySelector(".data-value").textContent;
+        navigator.clipboard.writeText(text);
         e.target.textContent = "Copied!";
         setTimeout(()=>e.target.textContent="Copy",1200);
     }
 });
 
-document.getElementById("copyAllBtn").onclick = () => {
-    const get = id => document.getElementById(id).textContent;
-
-    const text = `
-First Name: ${get("fname-value")}
-Last Name: ${get("lname-value")}
-Email: ${get("email-value")}
-Street: ${get("street-value")}
-City: ${get("city-value")}
-State: ${get("state-value")}
-Postal: ${get("postal-value")}
-Country: ${get("country-value")}
-ISP: ${get("isp-value")}
-Phone: ${get("phone-value")}
-`;
-
-    navigator.clipboard.writeText(text.trim());
+copyAllBtn.onclick = ()=>{
+    let allText = "";
+    document.querySelectorAll(".data-item").forEach(item=>{
+        const label = item.querySelector(".data-label").textContent;
+        const value = item.querySelector(".data-value").textContent;
+        allText += `${label} ${value}\n`;
+    });
+    navigator.clipboard.writeText(allText.trim());
     alert("All data copied!");
 };
+
 </script>
 
 </body>
-
 </html>
